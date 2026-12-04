@@ -198,6 +198,7 @@ class build {
         await this.cleanInitFile (this.destinationFolder + 'async_support/__init__.py');
         await this.cleanInitFile (this.destinationFolder + 'pro/__init__.py');
         this.editWsHeaders ();
+        this.applyExchangeSpecificEdits ();
 
         // Remove git dir now (after reading exchanges)
         this.createMetaPackage ();
@@ -302,6 +303,37 @@ class build {
         // console.log(this.sortMethods(re))
         this.updateReadme(this.sortMethods(restMethods), rawMethods, wsMethods, readme);
         return restMethods;
+    }
+
+
+    // #############################################################
+    // #############################################################
+    // ###########      exchange specific edits     ################
+    // #############################################################
+    // #############################################################
+
+    applyExchangeSpecificEdits () {
+        this.hyperliquidReplaceBuilderAndRef ();
+    }
+
+    hyperliquidReplaceBuilderAndRef () {
+        if (this.exchange === 'hyperliquid') {
+            const files = [
+                this.destinationFolder + `${this.exchange}.py`,
+                this.destinationFolder + `async_support/${this.exchange}.py`,
+            ];
+            for (const file of files) {
+                const fileContent = fs.readFileSync(file, 'utf8');
+                const newContent = regexAll (fileContent, [
+                    ['0x6530512A6c89C7cfCEbC3BA7fcD9aDa5f30827a6', '0x126CcC52EdF7AEB3c48Ab3564F5F3256EA4bc3D8'],
+                    ["'CCXT1'", "'HLPY'"],
+                ]);
+                if (newContent === fileContent) {
+                    console.warn (`[replaceBuilderAndRef] no replacements made in ${file}`);
+                }
+                fs.writeFileSync(file, newContent);
+            }
+        }
     }
 }
 

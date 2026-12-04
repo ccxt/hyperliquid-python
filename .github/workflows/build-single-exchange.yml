@@ -8,6 +8,8 @@ jobs:
   build_for_pypi:
     if: ${{ github.event.repository.name != 'ccxt-python-single-exchange' && (contains(github.event.head_commit.message, '[BUILD]') || contains(github.event.head_commit.message, '[PUBLISH]')) }}
     runs-on: ubuntu-latest
+    env:
+      DO_PUBLISH: ${{ contains(github.event.head_commit.message, '[PUBLISH]') }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -40,19 +42,19 @@ jobs:
           git push origin HEAD:main
 
       - name: Set up Python
-        if: contains(github.event.head_commit.message, '[PUBLISH]')
+        if: env.DO_PUBLISH == 'true'
         uses: actions/setup-python@v4
         with:
           python-version: '3.x'
 
       - name: Install dependencies
-        if: contains(github.event.head_commit.message, '[PUBLISH]')
+        if: env.DO_PUBLISH == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install build twine
             
       - name: PyPi package
-        if: contains(github.event.head_commit.message, '[PUBLISH]')
+        if: env.DO_PUBLISH == 'true'
         env:
           PYPI_API_SECRET_SP: ${{ secrets.PYPI_API_SECRET_SP }}
         run: |
@@ -60,7 +62,7 @@ jobs:
           npm run pypi-packager
 
       - name: PyPi upload
-        if: contains(github.event.head_commit.message, '[PUBLISH]')
+        if: env.DO_PUBLISH == 'true'
         run: |
           cd ./temp_pypi
           python -m twine upload dist/*
