@@ -104,21 +104,6 @@ class build {
         fs.writeFileSync(path, newContent);
     }
 
-    replaceBuilderAndRef () {
-        const files = [
-            this.destinationFolder + `${this.exchange}.py`,
-            this.destinationFolder + `async_support/${this.exchange}.py`,
-        ];
-        for (const file of files) {
-            const fileContent = fs.readFileSync(file, 'utf8');
-            const newContent = regexAll (fileContent, [
-                ['0x6530512A6c89C7cfCEbC3BA7fcD9aDa5f30827a6', '0x126CcC52EdF7AEB3c48Ab3564F5F3256EA4bc3D8'],
-                ["'CCXT1'", "'HLPY'"],
-            ]);
-            fs.writeFileSync(file, newContent);
-        }
-    }
-
     globalConfigs: any = {};
 
     createMetaPackage () {
@@ -213,7 +198,6 @@ class build {
         await this.cleanInitFile (this.destinationFolder + 'async_support/__init__.py');
         await this.cleanInitFile (this.destinationFolder + 'pro/__init__.py');
         this.editWsHeaders ();
-        this.replaceBuilderAndRef ();
 
         // Remove git dir now (after reading exchanges)
         this.createMetaPackage ();
