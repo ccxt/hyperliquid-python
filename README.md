@@ -107,7 +107,7 @@ You can also construct custom requests to available "implicit" endpoints
 
 ### REST Unified
 
-- `create_order_request(self, symbol: Str, type: Str, side: Str, amount: str, price: Str = None, params: dict = {})`
+- `create_order_request(self, symbol: Str, type: Str, side: Str, amount: Str, price: Str = None, params: dict = {})`
 - `create_order(self, symbol: str, type: OrderType, side: OrderSide, amount: float, price: Num = None, params: dict = {})`
 - `create_orders_request(self, orders: list, params: dict = {})`
 - `create_orders(self, orders: list[OrderRequest], params: dict = {})`
@@ -173,7 +173,7 @@ You can also construct custom requests to available "implicit" endpoints
 - `build_user_dex_abstraction_sig(self, message: dict)`
 - `build_withdraw_sig(self, message: dict)`
 - `calculate_price_precision(self, price: float, amountPrecision: int, maxDecimals: int)`
-- `calculate_rate_limiter_cost(self, api: list[str], method: str, path: str, params: object, config: dict = {})`
+- `calculate_rate_limiter_cost(self, api: list[str], method: str, path: str, params: dict, config: dict = {})`
 - `cancel_all_orders_after(self, timeout: Int, params: dict = {})`
 - `cancel_order(self, id: str, symbol: Str = None, params: dict = {})`
 - `cancel_orders_for_symbols(self, orders: list[CancellationRequest], params: dict = {})`
@@ -188,13 +188,14 @@ You can also construct custom requests to available "implicit" endpoints
 - `edit_orders_request(self, orders: list, params: dict = {})`
 - `edit_orders(self, orders: list[OrderRequest], params: dict = {})`
 - `enable_user_dex_abstraction(self, enabled: bool, params: dict = {})`
-- `extract_type_from_delta(self, data: list[dict] = [])`
+- `extract_type_from_delta(self, data: list[dict])`
 - `format_vault_address(self, address: Str = None)`
 - `get_dex_from_hip3_symbol(self, market: Market)`
 - `get_dex_from_symbols(self, methodName: str, symbols: Strings = None)`
 - `hash_message(self, message: object)`
 - `hype_to_wei(self, amount: float)`
 - `hyperliquid_chain_name(self)`
+- `info_list(self, response: dict | list | str)`
 - `initialize_client(self)`
 - `is_unified_enabled(self, method: str, address: Str = None, shouldRefresh: bool = False, params: dict = {})`
 - `market(self, symbol: Str)`
@@ -209,7 +210,7 @@ You can also construct custom requests to available "implicit" endpoints
 - `set_agent_abstraction(self, abstraction: str, params: dict = {})`
 - `set_leverage(self, leverage: int, symbol: Str = None, params: dict = {})`
 - `set_margin_mode(self, marginMode: str, symbol: Str = None, params: dict = {})`
-- `set_ref(self)`
+- `set_ref(self, alreadySet: bool = False)`
 - `set_sandbox_mode(self, enabled: bool)`
 - `set_user_abstraction(self, abstraction: str, params: dict = {})`
 - `spot_send(self, code: str, amount: float, address: str, params: dict = {})`
